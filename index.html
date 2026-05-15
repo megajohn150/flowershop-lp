@@ -1,740 +1,480 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kwiaciarnia Różana Łąka</title>
-
-  <!-- Google Fonts -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwiaciarnia Różana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --color-green:      #4a7c59;
-      --color-green-dark: #355945;
-      --color-pink:       #e8a0b0;
-      --color-pink-light: #fdf0f3;
-      --color-text:       #2c2c2c;
-      --color-muted:      #6b6b6b;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body:    'Lato', 'Helvetica Neue', sans-serif;
-    }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--color-text);
-      background: #fff;
-    }
-
-    h1, h2, h3, h4, h5 {
-      font-family: var(--font-display);
-    }
-
-    /* ======== HERO ======== */
-    #hero {
-      position: relative;
-      height: 520px;
-      overflow: hidden;
-    }
-
-    #hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 40%;
-    }
-
-    #hero .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1rem;
-    }
-
-    #hero h1 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
-      letter-spacing: 0.02em;
-    }
-
-    #hero p {
-      color: rgba(255,255,255,0.9);
-      font-size: 1.15rem;
-      margin-top: .5rem;
-    }
-
-    #hero .btn-hero {
-      margin-top: 1.5rem;
-      background-color: var(--color-green);
-      border: none;
-      color: #fff;
-      padding: .75rem 2rem;
-      font-size: 1rem;
-      border-radius: 50px;
-      transition: background .2s;
-    }
-
-    #hero .btn-hero:hover {
-      background-color: var(--color-green-dark);
-    }
-
-    /* ======== NAVBAR ======== */
-    .navbar {
-      background-color: #fff !important;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .navbar-brand {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      color: var(--color-green) !important;
-    }
-
-    .navbar-nav .nav-link {
-      font-size: .95rem;
-      color: var(--color-text) !important;
-      letter-spacing: .04em;
-      padding-inline: 1rem;
-      transition: color .2s;
-    }
-
-    .navbar-nav .nav-link:hover {
-      color: var(--color-green) !important;
-    }
-
-    /* ======== SEKCJA O FIRMIE ======== */
-    #o-firmie {
-      padding: 80px 0;
-    }
-
-    #o-firmie .section-title {
-      font-size: 2.2rem;
-      color: var(--color-green-dark);
-      position: relative;
-      margin-bottom: 2rem;
-    }
-
-    #o-firmie .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background: var(--color-pink);
-      margin-top: .5rem;
-    }
-
-    #o-firmie img {
-      border-radius: 8px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
-      width: 100%;
-      object-fit: cover;
-      height: 280px;
-    }
-
-    #o-firmie .btn-kontakt {
-      background-color: var(--color-green);
-      border: none;
-      color: #fff;
-      padding: .6rem 1.8rem;
-      border-radius: 50px;
-      transition: background .2s;
-    }
-
-    #o-firmie .btn-kontakt:hover {
-      background-color: var(--color-green-dark);
-    }
-
-    /* ======== KARUZELA ======== */
-    #galeria {
-      background-color: var(--color-pink-light);
-      padding: 60px 0;
-    }
-
-    #galeria .section-title {
-      font-size: 2rem;
-      color: var(--color-green-dark);
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .carousel-item img {
-      height: 400px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .carousel-control-prev-icon,
-    .carousel-control-next-icon {
-      background-color: var(--color-green);
-      border-radius: 50%;
-      padding: 1.2rem;
-    }
-
-    /* ======== CENNIK ======== */
-    #cennik {
-      background-color: #f4f8f5;
-      padding: 80px 0;
-    }
-
-    #cennik .section-title {
-      font-size: 2.2rem;
-      color: var(--color-green-dark);
-      text-align: center;
-      margin-bottom: 3rem;
-      position: relative;
-    }
-
-    #cennik .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background: var(--color-pink);
-      margin: .5rem auto 0;
-    }
-
-    .card-price {
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 12px;
-      background: #fff;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      transition: transform .2s, box-shadow .2s;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-price:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 32px rgba(0,0,0,0.1);
-    }
-
-    .card-price.popular {
-      border-color: var(--color-green);
-      background: var(--color-green);
-      color: #fff;
-    }
-
-    .card-price .price-icon {
-      font-size: 2.2rem;
-      color: var(--color-pink);
-      margin-bottom: 1rem;
-    }
-
-    .card-price.popular .price-icon {
-      color: rgba(255,255,255,0.8);
-    }
-
-    .card-price h5 {
-      font-size: 1.1rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: .5rem;
-    }
-
-    .card-price .price-amount {
-      font-size: 2.2rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      margin: .5rem 0;
-    }
-
-    .card-price .price-desc {
-      font-size: .9rem;
-      color: var(--color-muted);
-      flex-grow: 1;
-      margin-bottom: 1.2rem;
-    }
-
-    .card-price.popular .price-desc {
-      color: rgba(255,255,255,0.8);
-    }
-
-    .card-price hr {
-      border-color: rgba(0,0,0,0.1);
-      margin: .75rem 0;
-    }
-
-    .card-price.popular hr {
-      border-color: rgba(255,255,255,0.3);
-    }
-
-    .card-price ul {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 1.5rem;
-      font-size: .9rem;
-      text-align: left;
-    }
-
-    .card-price ul li {
-      padding: .25rem 0;
-    }
-
-    .card-price ul li::before {
-      content: '✓ ';
-      color: var(--color-green);
-    }
-
-    .card-price.popular ul li::before {
-      color: var(--color-pink);
-    }
-
-    .btn-choose {
-      background-color: var(--color-green);
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: .6rem 1.8rem;
-      transition: background .2s;
-      width: 100%;
-    }
-
-    .btn-choose:hover {
-      background-color: var(--color-green-dark);
-      color: #fff;
-    }
-
-    .card-price.popular .btn-choose {
-      background-color: #fff;
-      color: var(--color-green-dark);
-    }
-
-    .card-price.popular .btn-choose:hover {
-      background-color: var(--color-pink-light);
-    }
-
-    /* ======== KONTAKT ======== */
-    #kontakt {
-      padding: 80px 0;
-    }
-
-    #kontakt .section-title {
-      font-size: 2.2rem;
-      color: var(--color-green-dark);
-      margin-bottom: 2rem;
-      position: relative;
-    }
-
-    #kontakt .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background: var(--color-pink);
-      margin-top: .5rem;
-    }
-
-    #kontakt .address-block {
-      background: var(--color-pink-light);
-      border-radius: 12px;
-      padding: 2rem;
-      height: 100%;
-    }
-
-    #kontakt .address-block h5 {
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      color: var(--color-green-dark);
-      margin-bottom: 1.2rem;
-    }
-
-    #kontakt .address-block p {
-      font-size: .95rem;
-      color: var(--color-muted);
-      margin-bottom: .4rem;
-    }
-
-    #kontakt .address-block .contact-icon {
-      color: var(--color-green);
-      margin-right: .4rem;
-    }
-
-    .form-label {
-      font-size: .88rem;
-      color: var(--color-muted);
-      margin-bottom: .3rem;
-    }
-
-    .form-control, .form-select {
-      border-radius: 8px;
-      border: 1px solid rgba(0,0,0,0.15);
-      font-size: .95rem;
-      padding: .6rem .9rem;
-    }
-
-    .form-control:focus, .form-select:focus {
-      border-color: var(--color-green);
-      box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.15);
-    }
-
-    .btn-send {
-      background-color: var(--color-green);
-      border: none;
-      color: #fff;
-      padding: .7rem 2.2rem;
-      border-radius: 50px;
-      transition: background .2s;
-    }
-
-    .btn-send:hover {
-      background-color: var(--color-green-dark);
-      color: #fff;
-    }
-
-    /* ======== FOOTER ======== */
-    footer {
-      background-color: var(--color-green-dark);
-      color: rgba(255,255,255,0.8);
-      padding: 2rem 0;
-      font-size: .88rem;
-    }
-
-    footer a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    footer a:hover {
-      color: var(--color-pink);
-    }
-
-    footer .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      color: #fff;
-    }
-
-    /* ======== UTILS ======== */
-    @media (max-width: 768px) {
-      #hero { height: 360px; }
-      #o-firmie img { height: 220px; }
-      .carousel-item img { height: 240px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ===== NAVBAR ===== -->
-  <nav class="navbar navbar-expand-lg sticky-top">
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
     <div class="container">
-      <a class="navbar-brand" href="#">
-        <!-- SVG Logo -->
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Logo Różana Łąka" style="vertical-align:middle; margin-right:6px;">
-          <circle cx="14" cy="14" r="6" fill="#4a7c59" opacity=".25"/>
-          <circle cx="14" cy="8"  r="4" fill="#e8a0b0"/>
-          <circle cx="14" cy="20" r="4" fill="#e8a0b0"/>
-          <circle cx="8"  cy="14" r="4" fill="#e8a0b0"/>
-          <circle cx="20" cy="14" r="4" fill="#e8a0b0"/>
-          <circle cx="14" cy="14" r="3" fill="#4a7c59"/>
-          <rect x="13" y="20" width="2" height="6" rx="1" fill="#4a7c59"/>
-        </svg>
-        Różana Łąka
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Otwórz menu">
+      <a class="navbar-brand" href="#hero">Kwiaciarnia <span>Różana</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarMain">
+      <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#o-firmie">O Firmie</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">O nas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#oferta">Oferta</a></li>
           <li class="nav-item"><a class="nav-link" href="#cennik">Cennik</a></li>
+          <li class="nav-item"><a class="nav-link" href="#opinie">Opinie</a></li>
           <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- ===== HERO ===== -->
   <section id="hero">
-    <img
-      src="https://picsum.photos/seed/flowers-hero/1400/600"
-      alt="Piękne kwiaty w kwiaciarni"
-      width="1400"
-      height="600"
-    />
-    <div class="hero-overlay">
-      <h1>Kwiaciarnia Różana Łąka</h1>
-      <p>Kwiaty na każdą okazję — z miłością i pasją od 2005 roku</p>
-      <a href="#cennik" class="btn btn-hero">Zobacz ofertę</a>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="hero-eyebrow">❧ od 1987 roku w Warszawie ❧</p>
+          <h1 class="hero-title">
+            Kwiaty, które<br><em>opowiadają historię</em>
+          </h1>
+          <p class="hero-desc">
+            W Kwiaciarni Różanej każdy bukiet powstaje z sercem i pasją przekazywaną przez trzy pokolenia. Pomagamy celebrować najważniejsze chwile — od skromnych podziękowań po wielkie uroczystości.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#oferta" class="btn btn-primary">Zobacz ofertę</a>
+            <a href="#kontakt" class="btn btn-outline-primary">Napisz do nas</a>
+          </div>
+        </div>
+      </div>
+      <p class="hero-ornament">❧ ✿ ❧</p>
     </div>
   </section>
-
-  <!-- ===== O FIRMIE ===== -->
-  <section id="o-firmie">
+  <section id="about" class="bg-light-warm">
     <div class="container">
-      <h2 class="section-title">O Firmie</h2>
       <div class="row align-items-center g-5">
-        <!-- Obrazek -->
-        <div class="col-md-4">
-          <img
-            src="https://picsum.photos/seed/florist-shop/600/400"
-            alt="Wnętrze kwiaciarni Różana Łąka"
-            width="600"
-            height="400"
-            loading="lazy"
-          />
-        </div>
-        <!-- Tekst i przycisk -->
-        <div class="col-md-8">
-          <p class="lead mb-3">
-            Kwiaciarnia Różana Łąka działa w sercu Łodzi od ponad 18 lat. Specjalizujemy się w tworzeniu
-            wyjątkowych bukietów, dekoracji ślubnych oraz kompozycji na każdą okazję — od urodzin
-            po kondolencje. Każde zamówienie realizujemy z troską i sercem.
+        <div class="col-md-6">
+          <span class="about-badge">Nasza historia</span>
+          <h2 class="section-title">Trzy pokolenia<br>pasji do kwiatów</h2>
+          <div class="title-divider"></div>
+          <p>
+            Kwiaciarnia Różana powstała w 1987 roku z inicjatywy Marii Kowalskiej, która po ukończeniu szkoły ogrodniczej w Poznaniu zamarzała o własnym miejscu, gdzie kwiaty staną się językiem uczuć. Mały zakątek przy ul. Kwiatowej szybko zdobył serca warszawiaków i stał się miejscem, do którego przychodzi się nie tylko po kwiaty, ale i po rozmowę.
           </p>
-          <p class="text-muted mb-4">
-            Korzystamy wyłącznie ze świeżych kwiatów od sprawdzonych dostawców. Obsługujemy zarówno
-            klientów indywidualnych, jak i firmy szukające regularnych dekoracji biur i eventów.
+          <p>
+            Przez dekady kwiaciarnia rosła razem z miastem. Córka Marii, Joanna, wniosła do rodzinnego biznesu wiedzę o florystyce europejskiej po stażach w Holandii i Włoszech. Dziś stery przejęła wnuczka — Anna Kowalska — która łączy rzemieślnicze tradycje z nowoczesnymi trendami w dekoratorstwie ślubnym i florystyce eventowej.
           </p>
-          <div class="d-flex align-items-center gap-3 flex-wrap mb-2">
-            <span class="text-muted small">
-              <i class="bi bi-geo-alt-fill me-1" style="color:var(--color-green)"></i>
-              ul. Piotrkowska 120, Łódź
-            </span>
-            <span class="text-muted small">
-              <i class="bi bi-clock-fill me-1" style="color:var(--color-green)"></i>
-              Pon–Sob: 8:00 – 19:00
-            </span>
+          <p>
+            Wierzymy, że każdy kwiat ma swoją historię i każde zamówienie zasługuje na indywidualne podejście. Pracujemy wyłącznie ze sprawdzonymi dostawcami z Aalsmeer i polskich gospodarstw, dbając o świeżość i sezonowość kompozycji. Dla nas liczy się nie tylko estetyka, ale i emocja, którą niesie bukiet.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="quote-card">
+            <p class="quote-text">
+              "Kwiaty nauczyły mnie słuchać. Każdy klient przynosi swoją historię — wesele, pogrzeb, jubileusz, przeprosiny. Moją rolą jest zamienić tę historię w bukiet, który powie więcej niż tysiąc słów. To nie jest praca. To powołanie."
+            </p>
+            <p class="quote-author">
+              Anna Kowalska
+              <span>właścicielka, trzecia generacja</span>
+            </p>
           </div>
-          <a href="#kontakt" class="btn btn-kontakt mt-3">Skontaktuj się</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== GALERIA – KARUZELA ===== -->
-  <section id="galeria">
+
+  <section id="oferta" class="bg-cream">
     <div class="container">
-      <h2 class="section-title">Nasza Galeria</h2>
-      <div id="carouselGaleria" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="https://picsum.photos/seed/flowers-bouquet/1200/450" class="d-block w-100" alt="Bukiet z różami" width="1200" height="450" loading="lazy">
-            <div class="carousel-caption d-none d-md-block" style="background:rgba(0,0,0,.35); border-radius:8px; padding:.5rem 1rem;">
-              <p class="mb-0">Kompozycja ślubna z białych róż</p>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="https://picsum.photos/seed/flowers-arrangement/1200/450" class="d-block w-100" alt="Dekoracja stołu" width="1200" height="450" loading="lazy">
-            <div class="carousel-caption d-none d-md-block" style="background:rgba(0,0,0,.35); border-radius:8px; padding:.5rem 1rem;">
-              <p class="mb-0">Dekoracje na przyjęcia i eventy</p>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="https://picsum.photos/seed/flowers-spring/1200/450" class="d-block w-100" alt="Kwiaty sezonowe" width="1200" height="450" loading="lazy">
-            <div class="carousel-caption d-none d-md-block" style="background:rgba(0,0,0,.35); border-radius:8px; padding:.5rem 1rem;">
-              <p class="mb-0">Wiosenne bukiety i kompozycje</p>
-            </div>
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Poprzedni</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Następny</span>
-        </button>
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slajd 1"></button>
-          <button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="1" aria-label="Slajd 2"></button>
-          <button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="2" aria-label="Slajd 3"></button>
-        </div>
+      <div class="text-center">
+        <h2 class="section-title">Nasza oferta</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Kwiaty na każdą chwilę i każdą okazję</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== CENNIK ===== -->
-  <section id="cennik">
-    <div class="container">
-      <h2 class="section-title">Cennik</h2>
-      <div class="row g-4 justify-content-center">
-
-        <!-- Karta 1 -->
-        <div class="col-md-4 col-sm-10">
-          <div class="card-price">
-            <div class="price-icon"><i class="bi bi-flower1"></i></div>
-            <h5>Bukiet Podstawowy</h5>
-            <div class="price-amount">od 49 zł</div>
-            <hr>
-            <p class="price-desc">Klasyczny bukiet z kwiatów sezonowych, idealny na co dzień.</p>
-            <ul>
-              <li>5–7 łodyg kwiatowych</li>
-              <li>Wstążka dekoracyjna</li>
-              <li>Opakowanie w papier</li>
-              <li>Krótka dedykacja</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-choose">Wybieram</a>
-          </div>
-        </div>
-
-        <!-- Karta 2 – polecana -->
-        <div class="col-md-4 col-sm-10">
-          <div class="card-price popular">
-            <div class="price-icon"><i class="bi bi-flower2"></i></div>
-            <h5>Bukiet Premium</h5>
-            <div class="price-amount">od 129 zł</div>
-            <hr>
-            <p class="price-desc">Luksusowy bukiet z róż i lilii — na urodziny, rocznice i wyjątkowe okazje.</p>
-            <ul>
-              <li>15–20 łodyg kwiatowych</li>
-              <li>Ekskluzywne opakowanie</li>
-              <li>Wstążka satynowa</li>
-              <li>Darmowa dostawa w Łodzi</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-choose">Wybieram</a>
-          </div>
-        </div>
-
-        <!-- Karta 3 -->
-        <div class="col-md-4 col-sm-10">
-          <div class="card-price">
-            <div class="price-icon"><i class="bi bi-tree"></i></div>
-            <h5>Dekoracje Eventowe</h5>
-            <div class="price-amount">od 299 zł</div>
-            <hr>
-            <p class="price-desc">Kompleksowe dekoracje na śluby, chrzciny, uroczystości i firmowe eventy.</p>
-            <ul>
-              <li>Projekt kompozycji gratis</li>
-              <li>Montaż na miejscu</li>
-              <li>Dekoracja stołów i sceny</li>
-              <li>Demontaż po imprezie</li>
-            </ul>
-            <a href="#kontakt" class="btn btn-choose">Wybieram</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== KONTAKT ===== -->
-  <section id="kontakt">
-    <div class="container">
-      <h2 class="section-title">Kontakt</h2>
       <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">💐</span>
+            <h4>Bukiety okolicznościowe</h4>
+            <p>Urodziny, imieniny, rocznice, podziękowania — tworzymy bukiety skrojone pod emocję i odbiorcę. Możliwość dostawy na terenie Warszawy.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">🌸</span>
+            <h4>Dekoracje ślubne</h4>
+            <p>Kompleksowe dekoracje sali weselnej, kościoła i plenerów. Bukiet panny młodej, boutonnière, kwiatowe łuki i instalacje kwiatowe na każdą skalę.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">🌿</span>
+            <h4>Stroiki i wieńce</h4>
+            <p>Sezonowe stroiki bożonarodzeniowe, wielkanocne i All Souls, wieńce nagrobne oraz dekoracje okolicznościowe z naturalnych materiałów.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">🏡</span>
+            <h4>Kompozycje do wnętrz</h4>
+            <p>Stałe serwisy kwiatowe dla restauracji, hoteli i biur. Cotygodniowe aranżacje dopasowane do aranżacji wnętrza i sezonowych trendów.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">🌱</span>
+            <h4>Kwiaty doniczkowe</h4>
+            <p>Szeroki wybór roślin doniczkowych, sukulentów i storczyków. Kompozycje w ozdobnych pojemnikach — idealny prezent lub dekoracja do biura.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <a href="#kontakt" class="offer-card">
+            <span class="offer-icon">🏢</span>
+            <h4>Zamówienia firmowe</h4>
+            <p>Kwiaty na konferencje, gale, jubileusze firmowe i upominki dla kontrahentów. Faktury VAT, elastyczne terminy, dostawa do miejsca eventu.</p>
+            <span class="offer-link">Dowiedz się więcej</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Adres -->
+
+  <section id="cennik" class="bg-light-warm">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Cennik</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Przejrzyste pakiety dopasowane do potrzeb</p>
+      </div>
+      <div class="row g-4 justify-content-center">
         <div class="col-md-4">
-          <div class="address-block">
-            <h5><i class="bi bi-geo-alt contact-icon"></i>Adres</h5>
-            <p>ul. Piotrkowska 120</p>
-            <p>90-006 Łódź</p>
-            <hr style="border-color:rgba(0,0,0,0.1); margin: 1rem 0;">
-            <p><i class="bi bi-telephone contact-icon"></i>+48 42 123 45 67</p>
-            <p><i class="bi bi-envelope contact-icon"></i>kontakt@rozanalaka.pl</p>
-            <hr style="border-color:rgba(0,0,0,0.1); margin: 1rem 0;">
-            <p><i class="bi bi-clock contact-icon"></i>Pon–Pt: 8:00–19:00</p>
-            <p><i class="bi bi-clock contact-icon"></i>Sobota: 9:00–15:00</p>
+          <div id="pricecard1" class="price-card">
+            <p class="price-name">Podstawowy</p>
+            <p class="price-amount">149 zł</p>
+            <p class="price-period">za zamówienie</p>
+            <ul class="price-list">
+              <li>Bukiet sezonowy do 15 łodyg</li>
+              <li>Papier ozdobny lub celofan</li>
+              <li>Karteczka z dedykacją</li>
+              <li>Odbiór osobisty w salonie</li>
+              <li>Termin realizacji 24h</li>
+              <li>Podstawowe kwiaty krajowe</li>
+            </ul>
+            <a href="#kontakt" class="pricingbtn btn btn-primary w-100">Zamów teraz</a>
           </div>
         </div>
+        <div class="col-md-4">
+          <div id="pricecard1" class="price-card featured">
+            <span class="price-badge">Najpopularniejszy</span>
+            <p class="price-name">Standardowy</p>
+            <p class="price-amount">299 zł</p>
+            <p class="price-period">za zamówienie</p>
+            <ul class="price-list">
+              <li>Bukiet premium 20–30 łodyg</li>
+              <li>Kwiaty importowane z Aalsmeer</li>
+              <li>Opakowanie prezentowe z wstążką</li>
+              <li>Dostawa na terenie Warszawy</li>
+              <li>Termin realizacji 12h</li>
+              <li>Konsultacja z florystką</li>
+            </ul>
+            <a href="#kontakt" class="pricingbtn btn btn-outline-light-custom w-100">Zamów teraz</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div id="pricecard1" class="price-card">
+            <p class="price-name">Premium</p>
+            <p class="price-amount">549 zł</p>
+            <p class="price-period">za zamówienie</p>
+            <ul class="price-list">
+              <li>Kompozycja premium bez limitu</li>
+              <li>Kwiaty egzotyczne i sezonowe</li>
+              <li>Opakowanie luksusowe z pudełkiem</li>
+              <li>Dostawa ekspresowa (2–4h)</li>
+              <li>Dedykowana florystka projektu</li>
+              <li>Certyfikat autentyczności kwiatów</li>
+            </ul>
+            <a href="#kontakt" class="pricingbtn btn btn-primary w-100">Zamów teraz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Formularz -->
-        <div class="col-md-8">
-          <form>
+
+  <section id="jak-zamawiamy" class="bg-cream">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Jak zamawiamy?</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Cztery proste kroki do pięknego bukietu</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 text-center">
+          <div class="step-number">1</div>
+          <h5>Skontaktuj się</h5>
+          <p>Napisz do nas, zadzwoń lub odwiedź salon. Opowiedz nam o okazji i oczekiwaniach.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="step-number">2</div>
+          <h5>Konsultacja</h5>
+          <p>Nasza florystka dobierze kompozycję, paletę barw i dobór kwiatów do Twoich potrzeb i budżetu.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="step-number">3</div>
+          <h5>Realizacja</h5>
+          <p>Z miłością komponujemy bukiet ze świeżych kwiatów. Każde zamówienie traktujemy indywidualnie.</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="step-number">4</div>
+          <h5>Odbiór lub dostawa</h5>
+          <p>Odbierz zamówienie w salonie lub skorzystaj z dostawy pod wskazany adres w Warszawie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="opinie" class="bg-light-warm">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Opinie klientów</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Co mówią o nas nasi klienci</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Zamawiałam dekoracje ślubne i jestem zachwycona. Każdy detal był dopracowany, a Pani Anna wysłuchała moich marzeń i zamieniła je w coś jeszcze piękniejszego niż sobie wyobrażałam."</p>
+            <p class="review-author">Marta Wiśniewska</p>
+            <p class="review-date">październik 2024</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Kwiaty na rocznicę mamy — dostawa punktualnie, bukiet piękny, zapach niesamowity. Widać, że to pasja, a nie tylko biznes. Polecam całym sercem i na pewno wrócimy."</p>
+            <p class="review-author">Tomasz Zając</p>
+            <p class="review-date">sierpień 2024</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Nasza firma korzysta z comiesięcznych aranżacji do biura od dwóch lat. Zawsze świeże, zawsze na czas i zawsze zachwycające gości. Stały abonament to najlepsza inwestycja, jaką zrobiliśmy."</p>
+            <p class="review-author">Katarzyna Nowak</p>
+            <p class="review-date">lipiec 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="galeria" class="bg-cream">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Galeria</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Kilka chwil uwiecznionych w kwiatach</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g1"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Bukiet ślubny — piwonie i ranunkuły</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g2"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Dekoracja sali — łuk kwiatowy</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g3"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Stroik bożonarodzeniowy premium</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g4"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Bukiet okolicznościowy — róże i lilie</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g5"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Kompozycja biurowa — orchidee</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <div class="gallery-bg g6"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-label">Dekoracja stołu weselnego</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="bg-light-warm">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Skontaktuj się z nami</h2>
+        <div class="title-divider mx-auto"></div>
+        <p class="section-subtitle">Chętnie odpiszemy na każde pytanie</p>
+      </div>
+      <div class="row g-5">
+        <div class="col-md-5">
+          <p>Masz pytanie o zamówienie, chcesz umówić się na konsultację lub po prostu porozmawiać o kwiatach? Napisz do nas lub odwiedź salon — zawsze serdecznie witamy.</p>
+
+          <div class="contact-info-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <p class="contact-label">Adres</p>
+              <p class="contact-val">ul. Kwiatowa 12, 00-001 Warszawa<br>dzielnica Śródmieście</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <p class="contact-label">Telefon</p>
+              <p class="contact-val"><a href="tel:+48221234567">+48 22 123 45 67</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <p class="contact-label">E-mail</p>
+              <p class="contact-val"><a href="mailto:kontakt@kwiaciarnia-rozana.pl">kontakt@kwiaciarnia-rozana.pl</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <p class="contact-label">Godziny otwarcia</p>
+              <p class="contact-val">Pon–Pt: 8:00–18:00<br>Sob: 9:00–15:00<br>Niedz: nieczynne</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <form action="#" novalidate>
             <div class="row g-3">
-              <div class="col-sm-6">
-                <label class="form-label" for="formName">Imię i nazwisko</label>
-                <input type="text" class="form-control" id="formName" placeholder="np. Anna Kowalska">
+              <div class="col-md-6">
+                <label for="fname" class="form-label">Imię i nazwisko *</label>
+                <input type="text" class="form-control" id="fname" placeholder="Jan Kowalski" required>
               </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="formEmail">Adres mailowy</label>
-                <input type="email" class="form-control" id="formEmail" placeholder="adres@email.pl">
+              <div class="col-md-6">
+                <label for="femail" class="form-label">E-mail *</label>
+                <input type="email" class="form-control" id="femail" placeholder="jan@example.pl" required>
               </div>
-              <div class="col-12">
-                <label class="form-label" for="formTopic">Wybierz temat</label>
-                <select class="form-select" id="formTopic">
-                  <option value="" disabled selected>— lista rozwijalna —</option>
-                  <option>Zamówienie bukietu</option>
+              <div class="col-md-6">
+                <label for="fphone" class="form-label">Telefon</label>
+                <input type="tel" class="form-control" id="fphone" placeholder="+48 000 000 000">
+              </div>
+              <div class="col-md-6">
+                <label for="ftype" class="form-label">Rodzaj zamówienia *</label>
+                <select class="form-select" id="ftype" required>
+                  <option value="" disabled selected>Wybierz kategorię…</option>
+                  <option>Bukiet okolicznościowy</option>
                   <option>Dekoracje ślubne</option>
-                  <option>Dekoracje eventowe</option>
-                  <option>Pytanie o cennik</option>
+                  <option>Stroiki i wieńce</option>
+                  <option>Kompozycje do wnętrz</option>
+                  <option>Kwiaty doniczkowe</option>
+                  <option>Zamówienie firmowe</option>
                   <option>Inne</option>
                 </select>
               </div>
               <div class="col-12">
-                <label class="form-label" for="formMessage">Treść wiadomości</label>
-                <textarea class="form-control" id="formMessage" rows="5" placeholder="Napisz, jak możemy Ci pomóc..."></textarea>
+                <label for="fmessage" class="form-label">Wiadomość *</label>
+                <textarea class="form-control" id="fmessage" rows="5" placeholder="Opisz zamówienie lub zadaj pytanie…" required></textarea>
               </div>
               <div class="col-12">
-                <button type="submit" class="btn btn-send">
-                  <i class="bi bi-send me-2"></i>Wyślij wiadomość
-                </button>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="fgdpr" required>
+                  <label class="form-check-label" for="fgdpr">
+                    Wyrażam zgodę na przetwarzanie moich danych osobowych przez Kwiaciarnię Różaną w celu odpowiedzi na przesłaną wiadomość, zgodnie z <a href="#">Polityką prywatności</a>. *
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary px-4">Wyślij wiadomość</button>
               </div>
             </div>
           </form>
         </div>
-
       </div>
     </div>
   </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-4 text-center text-md-start mb-2 mb-md-0">
-          <span class="footer-logo">Różana Łąka</span>
+  <footer id="footer">
+    <div class="container pt-5 pb-4">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <p class="footer-brand">Kwiaciarnia Różana</p>
+          <p class="footer-desc">Rodzinna kwiaciarnia w sercu Warszawy od 1987 roku. Trzy pokolenia pasji, rzemiosła i miłości do kwiatów.</p>
+          <p class="footer-desc mt-2" style="opacity: 0.55; font-size: 0.82rem;">NIP: 123-456-78-90</p>
         </div>
-        <div class="col-md-4 text-center mb-2 mb-md-0">
-          <small>&copy; 2025 Kwiaciarnia Różana Łąka. Wszelkie prawa zastrzeżone.</small>
+        <div class="col-md-4">
+          <p class="footer-heading">Nawigacja</p>
+          <ul class="footer-links">
+            <li><a href="#about">O nas</a></li>
+            <li><a href="#oferta">Oferta</a></li>
+            <li><a href="#cennik">Cennik</a></li>
+            <li><a href="#jak-zamawiamy">Jak zamawiamy</a></li>
+            <li><a href="#opinie">Opinie</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
         </div>
-        <div class="col-md-4 text-center text-md-end">
-          <a href="#" class="me-3"><i class="bi bi-facebook fs-5"></i></a>
-          <a href="#" class="me-3"><i class="bi bi-instagram fs-5"></i></a>
-          <a href="#"><i class="bi bi-pinterest fs-5"></i></a>
+        <div class="col-md-4">
+          <p class="footer-heading">Dane kontaktowe</p>
+          <ul class="footer-links">
+            <li style="margin-top: 0.6rem; opacity: 0.75; font-size: 0.9rem;">📍 ul. Kwiatowa 12, 00-001 Warszawa</li>
+            <li><a href="tel:+48221234567">📞 +48 22 123 45 67</a></li>
+            <li><a href="mailto:kontakt@kwiaciarnia-rozana.pl">✉️ kontakt@kwiaciarnia-rozana.pl</a></li>
+            <li style="margin-top: 0.6rem; opacity: 0.75; font-size: 0.9rem;">🕐 Pon–Pt: 8:00–18:00</li>
+            <li style="opacity: 0.75; font-size: 0.9rem;">🕐 Sob: 9:00–15:00 · Niedz: nieczynne</li>
+          </ul>
         </div>
       </div>
     </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>© 2024 Kwiaciarnia Różana — Anna Kowalska. Wszelkie prawa zastrzeżone.</span>
+        <span>❧ Od 1987 roku z miłością do kwiatów</span>
+      </div>
+    </div>
   </footer>
-
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Smooth scroll + form submit -->
-  <script>
-    // Smooth scroll dla linków nawigacji
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-          // Zamknij menu mobilne po kliknięciu
-          const nav = document.getElementById('navbarMain');
-          const bsCollapse = bootstrap.Collapse.getInstance(nav);
-          if (bsCollapse) bsCollapse.hide();
-        }
+<script>
+  document.querySelectorAll('.price-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      document.querySelectorAll('.price-card').forEach(function(c) {
+        c.classList.remove('featured');
+        c.querySelector('.pricingbtn').classList.remove('btn-outline-light-custom');
+        c.querySelector('.pricingbtn').classList.add('btn-primary');
       });
+      card.classList.add('featured');
+      card.querySelector('.pricingbtn').classList.remove('btn-primary');
+      card.querySelector('.pricingbtn').classList.add('btn-outline-light-custom');
     });
-
-    // Prosta obsługa formularza
-    document.querySelector('form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
-      btn.textContent = '✓ Wiadomość wysłana!';
-      btn.style.backgroundColor = '#355945';
-      btn.disabled = true;
-    });
-  </script>
-
+  });
+</script>
 </body>
 </html>
